@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light only">
 <title>富國島 Gogo｜旅遊手冊</title>
 <style>
-:root{--bg:#f6f8ef;--card:#fff;--ink:#2f3a2c;--mute:#7b8a72;--line:#e1e8d3;--pri:#d9803f;--pri2:#8fb678;--chip:#ebf1de;--h1:#e08f4f;--h2:#8fb678;--water:#dcebe3;--land:#fbf6ea;--tagbg:#fdeedd;--tagink:#a8601f;
+:root{color-scheme:light only;--bg:#f6f8ef;--card:#fff;--ink:#2f3a2c;--mute:#7b8a72;--line:#e1e8d3;--pri:#d9803f;--pri2:#8fb678;--chip:#ebf1de;--h1:#e07b2e;--h2:#f2a45c;--water:#dcebe3;--land:#fbf6ea;--tagbg:#fdeedd;--tagink:#a8601f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a2119;--card:#242d22;--ink:#eef2e4;--mute:#a5b398;--line:#38442f;--pri:#f0a868;--pri2:#9cc287;--chip:#2d3a2a;--h1:#9a5a2a;--h2:#55784a;--water:#243a33;--land:#3a4632;--tagbg:#3a2f1f;--tagink:#f0b583;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1a2119;--card:#242d22;--ink:#eef2e4;--mute:#a5b398;--line:#38442f;--pri:#f0a868;--pri2:#9cc287;--chip:#2d3a2a;--h1:#9a5a2a;--h2:#55784a;--water:#243a33;--land:#3a4632;--tagbg:#3a2f1f;--tagink:#f0b583;color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg)}
 body{color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:560px;margin:0 auto;padding-bottom:48px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--h1);z-index:30}
-.hero{background:linear-gradient(160deg,var(--h1),var(--h2));color:#fff;padding:36px 22px 26px;border-radius:0 0 30px 30px}
+.hero{background:linear-gradient(160deg,#f2a15a 0%,#fbd3a5 48%,#fffaf3 100%);color:#4a2a0e;padding:36px 22px 26px;border-radius:0 0 30px 30px}
 .hero h1{font-size:34px;line-height:1.15;letter-spacing:.04em;font-weight:800}
-.hero p{opacity:.95;margin-top:6px;font-size:15px}
+.hero p{opacity:.85;margin-top:6px;font-size:15px}
 .facts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .facts span{background:rgba(255,255,255,.2);padding:5px 12px;border-radius:99px;font-size:13px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
@@ -49,7 +47,7 @@ h2{font-size:22px;margin-bottom:2px}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .row:last-child{border:0}.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:8px;border-radius:9px;background:var(--chip);margin-top:5px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--h1),var(--pri2))}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--h1),var(--h2))}
 .total{font-size:34px;font-weight:800;color:var(--pri)}
 .dc{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:10px 0;border-bottom:1px dashed var(--line)}
 .dc:last-child{border:0}.dc b{color:var(--pri);min-width:52px}.dc span{font-size:14px;color:var(--mute)}
@@ -157,84 +155,31 @@ o+=`<a href="${G(p.q)}" target="_blank"><circle cx="${x}" cy="${y}" r="11" fill=
 o+=`<text x="${W-14}" y="22" text-anchor="middle" font-size="11" fill="var(--mute)">北 ↑</text></svg>`;return o}
 function mapBox(d){const ks=[...new Set(d.route)],ro=d.route,dir=ro.length>1?`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent(P[ro[0]].q)}&destination=${encodeURIComponent(P[ro[ro.length-1]].q)}&waypoints=${encodeURIComponent(ro.slice(1,-1).map(k=>P[k].q).join("|"))}`:"";
 return `<div class="map">${mapSvg(d)}<ul class="leg">${ks.map((k,i)=>`<li><a href="${G(P[k].q)}" target="_blank" rel="noopener"><i>${i+1}</i>${P[k].n}</a></li>`).join("")}</ul></div>`}
-const bud=[["向－機票",8800,"來回 7,500＋托運 770＋處理費 400＋跨國手續費 130"],["涵－南部飯店",5177,"兩晚 5,100＋手續費 77"],["涵－中部旅館",1850,"三晚 1,822＋手續費 28"]];
+const _bud=[["向－機票",8800,"來回 7,500＋托運 770＋處理費 400＋跨國手續費 130"],["涵－南部飯店",5177,"兩晚 5,100＋手續費 77"],["涵－中部旅館",1850,"三晚 1,822＋手續費 28"]];
 const V={};
 V.ov=`<h2>旅程總覽</h2><p class="theme">點日期進入每天的行程與地圖</p><div class="card">${days.map(x=>`<a class="dc" href="#${x.id}"><b>${x.d.split("（")[0]}</b><div>${x.title.split("· ")[1]}<br><span>${x.theme}</span></div></a>`).join("")}</div>
 <h2 style="margin-top:22px">住宿</h2><p class="theme">前平價、後奢華</p>
 <div class="card"><h3>An Phu Hotel</h3><p class="sub">12/3 – 12/6｜3 晚｜平價住宿，約 NT$608／人／晚</p><p style="margin-top:6px"><a href="${G(P.AN.q)}" target="_blank" rel="noopener">📍 Google 地圖</a>　<a href="https://www.booking.com/hotel/vn/an-phu-phu-quoc.zh-tw.html" target="_blank" rel="noopener">Booking</a></p></div>
 <div class="card"><h3>Premier Residences Emerald Bay</h3><p class="sub">12/6 – 12/8｜2 晚｜Accor 五星級</p><p class="sub">官方接駁車約每 30 分鐘一班到日落小鎮</p><p style="margin-top:6px"><a href="${G(P.PR.q)}" target="_blank" rel="noopener">📍 Google 地圖</a>　<a href="https://www.booking.com/hotel/vn/premier-residences-phu-quoc-emerald-bay.zh-tw.html" target="_blank" rel="noopener">Booking</a></p></div>
-<h2 style="margin-top:22px">每人預算</h2><p class="theme">匯率：1 萬越南盾 ≈ NT$12</p><div class="card"><div class="sub">累積支出</div><div class="total">$15,827</div>${bud.map(b=>`<div style="margin-top:12px"><div class="row" style="border:0;padding:0"><span>${b[0]}</span><b>$${b[1].toLocaleString()}</b></div><div class="bar"><i style="width:${Math.round(b[1]/8800*100)}%"></i></div><div class="n">${b[2]}</div></div>`).join("")}</div>
-<div class="card"><h3>其他支出</h3><div class="row"><span>旅用蓮蓬頭（向涵）</span><b>$820</b></div><div class="row"><span>旅用蓮蓬頭（皮毛）</span><b>$760</b></div><div class="row"><span>Camia 餐廳訂金（皮）</span><b>$1,460</b></div><div class="row"><span>保險</span><b>待填</b></div><div class="row"><span>eSIM</span><b>待填</b></div></div>`;
+`;
 days.forEach(x=>V[x.id]=`<span class="date">${x.d}</span><h2>${x.title}</h2><p class="theme">${x.theme}</p>${mapBox(x)}${x.tip?`<div class="note">${x.tip}</div>`:""}<ul class="tl">${x.rows.map(r=>`<li class="${r[3]?"hl":""}"><div class="t">${r[0]}</div><div class="e">${lk(r[1])}</div>${r[2]?`<div class="n">${lk(r[2])}</div>`:""}</li>`).join("")}</ul>`);
-const L=[["行前待辦",["旅用蓮蓬頭／濾芯","旅遊平安險＋不便險","eSIM","線上填寫入境資料","下載 Grab"]],
-["證件與錢財",["護照（效期足夠）","電子機票／登機證","訂房憑證、Camia 訂位確認","水樂園、纜車、表演票券","現金（台幣／少量越南盾）","信用卡"]],
-["電子用品",["手機、充電線","行動電源（需隨身帶）","轉接頭／延長線","防水手機袋"]],
-["衣物與泳具",["換洗衣物","泳衣／泳褲","防曬外套、帽子、太陽眼鏡","拖鞋／涼鞋","薄外套（機艙、冷氣）","快乾毛巾"]],
-["盥洗與防護",["牙刷、牙膏、盥洗用品","防曬乳","防蚊液","OK 繃","酒精","環保餐具"]],
-["常備藥品",["暈車藥","止瀉藥","止吐藥","退燒藥","過敏藥","感冒藥","益生菌","口服電解質"]]];
-let sv={};try{sv=JSON.parse(localStorage.getItem("pq2")||"{}")}catch(e){}
-V.list=`<h2>清單</h2><p class="theme">勾選後會記在這支手機上</p>`+L.map((g,gi)=>`<div class="card"><div class="gh"><h3>${gi==0?"✅ ":gi==1?"🪪 ":gi==2?"🔌 ":gi==3?"👙 ":gi==4?"🧴 ":"💊 "}${g[0]}</h3><span class="cnt" data-g="${gi}"></span></div>${g[1].map((t,i)=>`<label class="ck"><input type="checkbox" data-k="${gi}-${i}" ${sv[gi+"-"+i]?"checked":""}><span>${t}</span></label>`).join("")}</div>`).join("")+`<button class="rs" id="rs">全部取消勾選</button>`;
+const L=[["✅","行前待辦",["旅用蓮蓬頭／濾芯","旅遊平安險＋不便險","eSIM","線上填寫入境資料","下載 Grab"]],
+["🪪","證件與錢財",["護照（效期足夠）","電子機票／登機證","訂房憑證、Camia 訂位確認","水樂園、纜車、表演票券","現金（台幣／少量越南盾）","美金","信用卡"]],
+["🎒","包類",["隨身背包","行李袋","衣物收納袋","錢包"]],
+["👕","衣物",["上衣","褲子","內衣褲","襪子","睡衣睡褲","外套","薄外套（機艙、冷氣）","防曬外套","泳衣泳帽","毛巾（含快乾毛巾）"]],
+["🧢","配件",["帽子","眼鏡／太陽眼鏡"]],
+["👟","鞋子",["布鞋","拖鞋／涼鞋"]],
+["🔌","電子用品",["手機充電頭＋線","行充（行動電源，需隨身）","耳機","轉接頭／延長線","防水手機袋"]],
+["🧼","盥洗用品",["牙刷牙膏","牙線","洗面乳","沐浴乳、洗髮精","刮鬍刀、刮鬍泡","眉刀","除臭石","鯊魚夾"]],
+["🧴","保養品",["精華液","乳液","水楊酸","防曬乳","痘痘藥"]],
+["🧻","日用品",["水壺","雨傘","掏耳棒／棉花棒","口罩","面紙","酒精","防蚊液","環保餐具","筋膜槍","OK 繃"]],
+["💊","常備藥品",["暈車藥","止瀉藥","止吐藥","退燒藥","過敏藥","感冒藥","益生菌","口服電解質"]]];
+let sv={};try{sv=JSON.parse(localStorage.getItem("pq3")||"{}")}catch(e){}
+V.list=`<h2>清單</h2><p class="theme">勾選後會記在這支手機上</p>`+L.map((g,gi)=>`<div class="card"><div class="gh"><h3>${g[0]} ${g[1]}</h3><span class="cnt" data-g="${gi}"></span></div>${g[2].map((t,i)=>`<label class="ck"><input type="checkbox" data-k="${gi}-${i}" ${sv[gi+"-"+i]?"checked":""}><span>${t}</span></label>`).join("")}</div>`).join("")+`<button class="rs" id="rs">全部取消勾選</button>`;
 
-const WHO=["向","涵","皮","毛"],CATS=[["food","🍜","餐飲"],["ride","🚕","交通"],["tix","🎟️","門票活動"],["shop","🛍️","購物"],["stay","🏨","住宿"],["oth","📦","其他"]],RATE=0.0012;
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RATE=0.0012;
 const fm=n=>Math.round(n).toLocaleString("en-US");
-let EX=[],exCol=null,pend=null,fs={who:"",cat:"food",cur:"TWD",split:[...WHO]};
-try{fs.who=localStorage.getItem("pqwho")||""}catch(e){}
-const DATES=days.map(x=>x.d.split("（")[0]);
-const td=new Date(),defD=(td.getMonth()==11&&DATES.includes("12/"+td.getDate()))?"12/"+td.getDate():"12/3";
 const chips=(a,sel,attr)=>a.map(([v,l])=>`<button type="button" data-${attr}="${v}" class="${sel(v)?"on":""}">${l}</button>`).join("");
-V.ex=`<h2>旅途支出</h2><p class="theme">四人共用，登記後即時同步給所有人</p>
-<div class="seg" id="seg"><button data-s="add" class="on">記一筆</button><button data-s="list">明細</button><button data-s="calc">結算</button></div>
-<div class="note" id="exmsg">連線中…</div>
-<div class="sp on" id="sp-add"><div class="card"><div class="fl">誰付的</div><div class="ch" id="f-who"></div>
-<div class="fl">項目</div><input class="in" id="f-item" maxlength="40" placeholder="例如：晚餐、Grab、門票">
-<div class="fl">分類</div><div class="ch" id="f-cat"></div>
-<div class="fl">金額與幣別</div><div class="amt"><input class="in" id="f-amt" type="number" inputmode="decimal" min="0" placeholder="0"><div class="ch" id="f-cur"></div></div><div class="n" id="f-eq"></div>
-<div class="fl">日期</div><select class="in" id="f-date">${DATES.map(d=>`<option ${d==defD?"selected":""}>${d}</option>`).join("")}</select>
-<div class="fl">分攤對象（可多選）</div><div class="ch" id="f-split"></div>
-<button class="sb" id="f-go" type="button">登記這筆支出</button></div></div>
-<div class="sp" id="sp-list"></div><div class="sp" id="sp-calc"></div>
-<p class="n" style="text-align:center;margin-top:10px">匯率：1 萬越南盾 ≈ NT$12（1 VND = NT$0.0012）</p>`;
-V.ov+=`<a class="card dc" href="#ex" style="margin-top:12px;display:flex"><b>💰</b><div>旅途共同支出<br><span id="ov-ex">點此前往記帳</span></div></a>`;
-function drawForm(){const g=id=>document.getElementById(id);
-g("f-who").innerHTML=chips(WHO.map(w=>[w,w]),v=>fs.who==v,"who");
-g("f-cat").innerHTML=chips(CATS.map(c=>[c[0],c[1]+" "+c[2]]),v=>fs.cat==v,"cat");
-g("f-cur").innerHTML=chips([["TWD","台幣"],["VND","越南盾"]],v=>fs.cur==v,"cur");
-g("f-split").innerHTML=chips([["all","全員"],...WHO.map(w=>[w,w])],v=>v=="all"?fs.split.length==4:fs.split.includes(v),"sp");
-const a=parseFloat(g("f-amt").value);g("f-eq").textContent=a>0&&fs.cur=="VND"?"約 NT$"+fm(a*RATE):""}
-function twdOf(e){return e.cur=="VND"?Math.round(e.amt*RATE):e.amt}
-function renderEx(){const tot=EX.reduce((a,e)=>a+e.twd,0);
-const ov=document.getElementById("ov-ex");if(ov)ov.textContent=EX.length?`共 ${EX.length} 筆，合計 NT$${fm(tot)}`:"還沒有紀錄，點此前往記帳";
-const L=document.getElementById("sp-list");
-if(!EX.length){L.innerHTML='<div class="card sub">還沒有支出紀錄。到「記一筆」登記第一筆吧！</div>'}else{
-const paid=WHO.map(w=>[w,EX.filter(e=>e.who==w).reduce((a,e)=>a+e.twd,0)]);
-L.innerHTML=`<div class="card"><div class="sub">目前合計（台幣）</div><div class="total">NT$${fm(tot)}</div><div class="n">${paid.map(p=>p[0]+" 已付 "+fm(p[1])).join("｜")}</div></div>`+
-CATS.map(c=>{const it=EX.filter(e=>e.cat==c[0]).sort((a,b)=>b.ts-a.ts);if(!it.length)return"";
-return `<details class="g"><summary><span>${c[1]} ${c[2]}（${it.length}）</span><span class="ok">NT$${fm(it.reduce((a,e)=>a+e.twd,0))}</span></summary>`+it.map(e=>{const sp=(e.split||[]).length==4?"全員":(e.split||[]).map(esc).join("、");
-return `<div class="it"><div><b>${esc(e.item)}</b><small>${esc(e.who)} 付｜${esc(e.date)}｜分攤：${sp}</small><button class="dl" data-del="${esc(e.id)}">${pend==e.id?"再按一次確認刪除":"刪除"}</button></div><div style="text-align:right"><b>NT$${fm(e.twd)}</b>${e.cur=="VND"?`<small>₫${fm(e.amt)}</small>`:""}</div></div>`}).join("")+"</details>"}).join("")}
-const C=document.getElementById("sp-calc"),paid={},owe={};WHO.forEach(w=>{paid[w]=0;owe[w]=0});
-EX.forEach(e=>{const sp=(e.split&&e.split.length?e.split:WHO);paid[e.who]=(paid[e.who]||0)+e.twd;sp.forEach(p=>owe[p]=(owe[p]||0)+e.twd/sp.length)});
-const net=WHO.map(w=>[w,paid[w]-owe[w]]),cr=net.filter(n=>n[1]>.5).map(n=>[...n]).sort((a,b)=>b[1]-a[1]),de=net.filter(n=>n[1]<-.5).map(n=>[n[0],-n[1]]).sort((a,b)=>b[1]-a[1]),st=[];
-let i=0,j=0;while(i<cr.length&&j<de.length){const m=Math.min(cr[i][1],de[j][1]);st.push(`<div class="row"><span>${de[j][0]} 付給 ${cr[i][0]}</span><b>NT$${fm(m)}</b></div>`);cr[i][1]-=m;de[j][1]-=m;if(cr[i][1]<.5)i++;if(de[j][1]<.5)j++}
-C.innerHTML=`<div class="card"><h3>誰該付給誰</h3>${EX.length?(st.join("")||'<div class="row"><span>大家剛好打平 🎉</span></div>'):'<div class="sub">有支出紀錄後會自動計算</div>'}</div><div class="card"><h3>每人明細（台幣）</h3>${net.map(n=>`<div class="row"><span>${n[0]}　已付 ${fm(paid[n[0]])}／應分攤 ${fm(owe[n[0]])}</span><b>${n[1]>=0?"+":"−"}${fm(Math.abs(n[1]))}</b></div>`).join("")}<div class="n">＋表示別人要補錢給他，−表示他要補錢給別人</div></div>`}
-function exInit(){const root=document.getElementById("v-ex"),msg=document.getElementById("exmsg");drawForm();renderEx();
-root.addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
-if(d.s){root.querySelectorAll(".sp").forEach(e=>e.classList.toggle("on",e.id=="sp-"+d.s));root.querySelectorAll("#seg button").forEach(e=>e.classList.toggle("on",e==b));return}
-if(d.who){fs.who=d.who;try{localStorage.setItem("pqwho",d.who)}catch(_){}}
-if(d.cat)fs.cat=d.cat;if(d.cur)fs.cur=d.cur;
-if(d.sp){if(d.sp=="all")fs.split=fs.split.length==4?[]:[...WHO];else fs.split=fs.split.includes(d.sp)?fs.split.filter(x=>x!=d.sp):WHO.filter(w=>w==d.sp||fs.split.includes(w))}
-if(d.who||d.cat||d.cur||d.sp)drawForm();
-if(d.del){if(!exCol){return}if(pend==d.del){pend=null;try{await exCol.doc(d.del).delete()}catch(e){msg.textContent="刪除失敗，請確認你有編輯權限"}}else{pend=d.del;renderEx()}}
-if(b.id=="f-go"){const item=document.getElementById("f-item").value.trim(),amt=parseFloat(document.getElementById("f-amt").value);
-if(!fs.who)return msg.textContent="請先選擇是誰付的";if(!item)return msg.textContent="請輸入項目名稱";if(!(amt>0))return msg.textContent="請輸入金額";if(!fs.split.length)return msg.textContent="請至少選一位分攤對象";
-if(!exCol)return msg.textContent="目前無法同步：請用 Claude 帳號登入，且需有協作者（Contributor）權限";
-b.disabled=true;const e={who:fs.who,item,cat:fs.cat,amt,cur:fs.cur,date:document.getElementById("f-date").value,split:WHO.filter(w=>fs.split.includes(w)),ts:Date.now()};e.twd=twdOf(e);
-try{await exCol.add(e);document.getElementById("f-item").value="";document.getElementById("f-amt").value="";drawForm();msg.textContent="✅ 已登記："+item+" NT$"+fm(e.twd)}catch(x){msg.textContent="登記失敗，請確認你有編輯權限後再試"}b.disabled=false}});
-root.addEventListener("input",ev=>{if(ev.target.id=="f-amt")drawForm()});
-(window.claude?claude.use("db"):Promise.resolve(null)).then(db=>{if(!db){msg.textContent="目前是唯讀／離線狀態：需用 Claude 帳號登入並有協作者權限才能登記";return}
-exCol=db.collection("expenses");msg.textContent="已連線，所有人的登記會即時同步";
-exCol.onSnapshot(sn=>{EX=sn.docs.map(d=>({id:d.id,...d.data()}));renderEx()},()=>{msg.textContent="同步中斷，請重新整理頁面"})}).catch(()=>{msg.textContent="無法連線資料庫"})}
-
 V.fx=`<h2>匯率試算</h2><p class="theme">1 萬越南盾 ≈ NT$12（1 VND = NT$0.0012）</p><div class="card"><div class="fl">我要換算的金額</div><div class="amt"><input class="in" id="fx-amt" type="number" inputmode="decimal" min="0" placeholder="輸入金額"><div class="ch" id="fx-cur"></div></div>
 </div><div class="card"><div class="sub" id="fx-from">　</div><div class="total" id="fx-out">—</div></div>`;
 let fxc="VND";
@@ -247,15 +192,15 @@ else{g("fx-from").textContent="NT$"+fm(a)+" 台幣 約等於";g("fx-out").textCo
 function fxInit(){const r=document.getElementById("v-fx");fxDraw();
 r.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.fx){fxc=b.dataset.fx;document.getElementById("fx-amt").value="";fxDraw()}});
 r.addEventListener("input",e=>{if(e.target.id=="fx-amt")fxDraw()})}
-const tabs=[["ov","總覽",""],...days.map(x=>[x.id,x.d.split("（")[0],"Day"+x.id.slice(1)]),["ex","支出",""],["fx","匯率",""],["list","清單",""]];
+const tabs=[["ov","總覽",""],...days.map(x=>[x.id,x.d.split("（")[0],"Day"+x.id.slice(1)]),["fx","匯率",""],["list","清單",""]];
 document.getElementById("nav").innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-t="${t[0]}">${t[1]}<b>${t[2]}</b></a>`).join("");
 document.getElementById("main").innerHTML=tabs.map(t=>`<section class="v" id="v-${t[0]}">${V[t[0]]}</section>`).join("");
 function show(){let id=location.hash.slice(1);if(!V[id])id="ov";document.querySelectorAll(".v").forEach(e=>e.classList.toggle("on",e.id=="v-"+id));
 document.querySelectorAll("nav a").forEach(a=>{const on=a.dataset.t==id;a.classList.toggle("on",on);if(on)a.scrollIntoView({inline:"center",block:"nearest"})});window.scrollTo(0,0)}
-function cnt(){L.forEach((g,gi)=>{const n=g[1].filter((_,i)=>sv[gi+"-"+i]).length;document.querySelector(`[data-g="${gi}"]`).textContent=n+"/"+g[1].length})}
-document.getElementById("main").addEventListener("change",e=>{const k=e.target.dataset.k;if(k){sv[k]=e.target.checked;try{localStorage.setItem("pq2",JSON.stringify(sv))}catch(_){}cnt()}});
-document.getElementById("rs").onclick=()=>{sv={};try{localStorage.removeItem("pq2")}catch(_){}document.querySelectorAll("[data-k]").forEach(c=>c.checked=false);cnt()};
-addEventListener("hashchange",show);show();cnt();exInit();fxInit();
+function cnt(){L.forEach((g,gi)=>{const n=g[2].filter((_,i)=>sv[gi+"-"+i]).length;document.querySelector(`[data-g="${gi}"]`).textContent=n+"/"+g[2].length})}
+document.getElementById("main").addEventListener("change",e=>{const k=e.target.dataset.k;if(k){sv[k]=e.target.checked;try{localStorage.setItem("pq3",JSON.stringify(sv))}catch(_){}cnt()}});
+document.getElementById("rs").onclick=()=>{sv={};try{localStorage.removeItem("pq3")}catch(_){}document.querySelectorAll("[data-k]").forEach(c=>c.checked=false);cnt()};
+addEventListener("hashchange",show);show();cnt();fxInit();
 </script>
 </body>
 </html>
