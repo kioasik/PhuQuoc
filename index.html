@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light dark">
 <title>富國島 Gogo｜旅遊手冊</title>
 <style>
-:root{--bg:#fff8ec;--card:#fff;--ink:#3a2410;--mute:#8a6a4a;--line:#f3dfbf;--pri:#d9610b;--pri2:#f59e0b;--chip:#ffecc7;--h1:#d9560a;--h2:#f5a30f;--water:#ffe3a8;--land:#fffaf0;--tagbg:#ffe9d6;--tagink:#b4541a;
+:root{--bg:#f6f8ef;--card:#fff;--ink:#2f3a2c;--mute:#7b8a72;--line:#e1e8d3;--pri:#d9803f;--pri2:#8fb678;--chip:#ebf1de;--h1:#e08f4f;--h2:#8fb678;--water:#dcebe3;--land:#fbf6ea;--tagbg:#fdeedd;--tagink:#a8601f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1206;--card:#2a1c0b;--ink:#fff1dc;--mute:#c9a780;--line:#4a3416;--pri:#ffb938;--pri2:#f59e0b;--chip:#3b2a12;--h1:#8f3a05;--h2:#c47a0a;--water:#3a2a10;--land:#5a3d1b;--tagbg:#3a2518;--tagink:#ffb27d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1c1206;--card:#2a1c0b;--ink:#fff1dc;--mute:#c9a780;--line:#4a3416;--pri:#ffb938;--pri2:#f59e0b;--chip:#3b2a12;--h1:#8f3a05;--h2:#c47a0a;--water:#3a2a10;--land:#5a3d1b;--tagbg:#3a2518;--tagink:#ffb27d;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a2119;--card:#242d22;--ink:#eef2e4;--mute:#a5b398;--line:#38442f;--pri:#f0a868;--pri2:#9cc287;--chip:#2d3a2a;--h1:#9a5a2a;--h2:#55784a;--water:#243a33;--land:#3a4632;--tagbg:#3a2f1f;--tagink:#f0b583;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a2119;--card:#242d22;--ink:#eef2e4;--mute:#a5b398;--line:#38442f;--pri:#f0a868;--pri2:#9cc287;--chip:#2d3a2a;--h1:#9a5a2a;--h2:#55784a;--water:#243a33;--land:#3a4632;--tagbg:#3a2f1f;--tagink:#f0b583;color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg)}
 body{color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:560px;margin:0 auto;padding-bottom:48px}
@@ -21,10 +21,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .facts span{background:rgba(255,255,255,.2);padding:5px 12px;border-radius:99px;font-size:13px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
 nav::-webkit-scrollbar{display:none}
-nav a{flex:none;text-decoration:none;color:var(--pri);background:var(--chip);padding:6px 14px;border-radius:14px;font-size:15px;font-weight:700;text-align:center;line-height:1.25}
+nav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--pri);background:var(--chip);padding:6px 14px;border-radius:14px;font-size:15px;font-weight:700;text-align:center;line-height:1.25}
 nav a b{display:block;font-size:11px;font-weight:500;color:var(--mute)}
 nav a.on{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff}
-nav a.on b{color:#fff}
+nav a.on b{color:#fff}.leg{padding-top:10px}
 .v{display:none;padding:20px 16px 0}.v.on{display:block}
 h2{font-size:22px;margin-bottom:2px}
 .theme{color:var(--mute);font-size:14px;margin-bottom:12px}
@@ -86,12 +86,11 @@ details.g summary::-webkit-details-marker{display:none}
 <body>
 <header class="hero">
 <h1>富國島 Gogo</h1>
-<p>2026.12.03（四）– 12.08（二）｜5 晚 6 天</p>
-<div class="facts"><span>🏨 中部 3 晚＋南部 2 晚</span><span>💱 1 萬越南盾 ≈ NT$12</span><span>🚕 Grab 移動</span></div>
+<p>2026.12.03（四）– 12.08（二）｜6 天 5 夜</p>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
-<footer>祝旅途平安順利 🌴</footer>
+
 <script>
 const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 // 位置座標為示意（地圖僅示意方向與相對位置）
@@ -157,7 +156,7 @@ ks.forEach((k,i)=>{const p=P[k],x=X(p.lo),y=Y(p.la),r=x>W*.58;
 o+=`<a href="${G(p.q)}" target="_blank"><circle cx="${x}" cy="${y}" r="11" fill="var(--pri)" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${i+1}</text><text x="${x+(r?-16:16)}" y="${y+(i%2?16:-8)}" text-anchor="${r?"end":"start"}" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--land)" stroke-width="3" paint-order="stroke">${p.s}</text></a>`});
 o+=`<text x="${W-14}" y="22" text-anchor="middle" font-size="11" fill="var(--mute)">北 ↑</text></svg>`;return o}
 function mapBox(d){const ks=[...new Set(d.route)],ro=d.route,dir=ro.length>1?`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent(P[ro[0]].q)}&destination=${encodeURIComponent(P[ro[ro.length-1]].q)}&waypoints=${encodeURIComponent(ro.slice(1,-1).map(k=>P[k].q).join("|"))}`:"";
-return `<div class="map">${mapSvg(d)}<div class="cap">🧭 ${d.cap}</div><ul class="leg">${ks.map((k,i)=>`<li><a href="${G(P[k].q)}" target="_blank" rel="noopener"><i>${i+1}</i>${P[k].n}</a></li>`).join("")}</ul>${dir?`<a class="go" href="${dir}" target="_blank" rel="noopener">在 Google 地圖開啟今日路線</a>`:""}<div class="n" style="padding:0 14px 10px">地圖為示意圖，位置與距離僅供參考。</div></div>`}
+return `<div class="map">${mapSvg(d)}<ul class="leg">${ks.map((k,i)=>`<li><a href="${G(P[k].q)}" target="_blank" rel="noopener"><i>${i+1}</i>${P[k].n}</a></li>`).join("")}</ul></div>`}
 const bud=[["向－機票",8800,"來回 7,500＋托運 770＋處理費 400＋跨國手續費 130"],["涵－南部飯店",5177,"兩晚 5,100＋手續費 77"],["涵－中部旅館",1850,"三晚 1,822＋手續費 28"]];
 const V={};
 V.ov=`<h2>旅程總覽</h2><p class="theme">點日期進入每天的行程與地圖</p><div class="card">${days.map(x=>`<a class="dc" href="#${x.id}"><b>${x.d.split("（")[0]}</b><div>${x.title.split("· ")[1]}<br><span>${x.theme}</span></div></a>`).join("")}</div>
@@ -235,7 +234,20 @@ root.addEventListener("input",ev=>{if(ev.target.id=="f-amt")drawForm()});
 (window.claude?claude.use("db"):Promise.resolve(null)).then(db=>{if(!db){msg.textContent="目前是唯讀／離線狀態：需用 Claude 帳號登入並有協作者權限才能登記";return}
 exCol=db.collection("expenses");msg.textContent="已連線，所有人的登記會即時同步";
 exCol.onSnapshot(sn=>{EX=sn.docs.map(d=>({id:d.id,...d.data()}));renderEx()},()=>{msg.textContent="同步中斷，請重新整理頁面"})}).catch(()=>{msg.textContent="無法連線資料庫"})}
-const tabs=[["ov","總覽","行程"],...days.map(x=>[x.id,x.d.split("（")[0],x.nav]),["ex","支出","記帳"],["list","清單","行李"]];
+
+V.fx=`<h2>匯率試算</h2><p class="theme">1 萬越南盾 ≈ NT$12（1 VND = NT$0.0012）</p><div class="card"><div class="fl">我要換算的金額</div><div class="amt"><input class="in" id="fx-amt" type="number" inputmode="decimal" min="0" placeholder="輸入金額"><div class="ch" id="fx-cur"></div></div>
+</div><div class="card"><div class="sub" id="fx-from">　</div><div class="total" id="fx-out">—</div></div>`;
+let fxc="VND";
+function fxDraw(){const g=i=>document.getElementById(i),a=parseFloat(g("fx-amt").value);
+g("fx-cur").innerHTML=chips([["VND","越南盾"],["TWD","台幣"]],v=>fxc==v,"fx");
+
+if(!(a>=0)){g("fx-from").textContent="　";g("fx-out").textContent="—";return}
+if(fxc=="VND"){const t=a*RATE;g("fx-from").textContent="₫"+fm(a)+" 越南盾 約等於";g("fx-out").textContent="NT$"+(t<100?t.toFixed(1):fm(t))}
+else{g("fx-from").textContent="NT$"+fm(a)+" 台幣 約等於";g("fx-out").textContent="₫"+fm(a/RATE)}}
+function fxInit(){const r=document.getElementById("v-fx");fxDraw();
+r.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.fx){fxc=b.dataset.fx;document.getElementById("fx-amt").value="";fxDraw()}});
+r.addEventListener("input",e=>{if(e.target.id=="fx-amt")fxDraw()})}
+const tabs=[["ov","總覽",""],...days.map(x=>[x.id,x.d.split("（")[0],"Day"+x.id.slice(1)]),["ex","支出",""],["fx","匯率",""],["list","清單",""]];
 document.getElementById("nav").innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-t="${t[0]}">${t[1]}<b>${t[2]}</b></a>`).join("");
 document.getElementById("main").innerHTML=tabs.map(t=>`<section class="v" id="v-${t[0]}">${V[t[0]]}</section>`).join("");
 function show(){let id=location.hash.slice(1);if(!V[id])id="ov";document.querySelectorAll(".v").forEach(e=>e.classList.toggle("on",e.id=="v-"+id));
@@ -243,7 +255,7 @@ document.querySelectorAll("nav a").forEach(a=>{const on=a.dataset.t==id;a.classL
 function cnt(){L.forEach((g,gi)=>{const n=g[1].filter((_,i)=>sv[gi+"-"+i]).length;document.querySelector(`[data-g="${gi}"]`).textContent=n+"/"+g[1].length})}
 document.getElementById("main").addEventListener("change",e=>{const k=e.target.dataset.k;if(k){sv[k]=e.target.checked;try{localStorage.setItem("pq2",JSON.stringify(sv))}catch(_){}cnt()}});
 document.getElementById("rs").onclick=()=>{sv={};try{localStorage.removeItem("pq2")}catch(_){}document.querySelectorAll("[data-k]").forEach(c=>c.checked=false);cnt()};
-addEventListener("hashchange",show);show();cnt();exInit();
+addEventListener("hashchange",show);show();cnt();exInit();fxInit();
 </script>
 </body>
 </html>
