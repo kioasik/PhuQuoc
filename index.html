@@ -90,17 +90,17 @@ details.g summary::-webkit-details-marker{display:none}
 <main id="main"></main>
 
 <script>
-const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const GL=p=>p.u||G(p.q);const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 // 位置座標為示意（地圖僅示意方向與相對位置）
 const P={
 AP:{n:"富國島機場",s:"機場",q:"Phu Quoc International Airport",la:10.170,lo:103.993},
 AN:{n:"An Phu Hotel",s:"An Phu 飯店",q:"An Phu Hotel Phu Quoc",la:10.2185,lo:103.968},
-NM:{n:"陽東夜市",s:"陽東夜市",q:"Duong Dong Night Market Phu Quoc",la:10.2150,lo:103.9610},
-RB:{n:"Robinson 換匯",s:"Robinson",q:"Robinson Phu Quoc Duong Dong",la:10.2120,lo:103.9650},
-KK:{n:"金剛超市",s:"金剛超市",q:"King Kong Mart Phu Quoc",la:10.2105,lo:103.9625},
-PL:{n:"珍珠樂園",s:"珍珠樂園",q:"Vinpearl Land Phu Quoc",la:10.3345,lo:103.8540},
-CA:{n:"Camia 餐廳",s:"Camia",q:"Camia Restaurant Phu Quoc",la:10.3700,lo:103.9300},
-GW:{n:"富國大世界",s:"富國大世界",q:"Grand World Phu Quoc",la:10.3420,lo:103.8570},
+NM:{u:"https://maps.app.goo.gl/4JrNhhktpigiHUbX8",n:"陽東夜市",s:"陽東夜市",q:"Duong Dong Night Market Phu Quoc",la:10.2150,lo:103.9610},
+RB:{u:"https://maps.app.goo.gl/YFef83BVVVrkhf5v6",n:"Robinson 換匯",s:"Robinson",q:"Robinson Phu Quoc Duong Dong",la:10.2120,lo:103.9650},
+KK:{u:"https://maps.app.goo.gl/BjHTrpJyipVPotmJ9",n:"金剛超市",s:"金剛超市",q:"King Kong Mart Phu Quoc",la:10.2105,lo:103.9625},
+PL:{u:"https://maps.app.goo.gl/Bug9LqG2KiFy4j338",n:"珍珠樂園",s:"珍珠樂園",q:"Vinpearl Land Phu Quoc",la:10.3345,lo:103.8540},
+CA:{u:"https://maps.app.goo.gl/qtRjXB6EKx5ugxRh7",n:"Camia 餐廳",s:"Camia",q:"Camia Restaurant Phu Quoc",la:10.3700,lo:103.9300},
+GW:{u:"https://maps.app.goo.gl/dgkj7e2qgmbrHhAw8",n:"富國大世界",s:"富國大世界",q:"Grand World Phu Quoc",la:10.3420,lo:103.8570},
 GD:{n:"貢多拉船",q:"Venice Grand Canal Grand World Phu Quoc"},
 SH:{n:"越南國粹秀",q:"Quintessence of Vietnam Show Grand World Phu Quoc"},
 WS:{n:"威尼斯水舞秀",q:"Venice Grand Canal Grand World Phu Quoc"},
@@ -111,7 +111,7 @@ SS:{n:"日落小鎮",s:"日落小鎮",q:"Sunset Town Phu Quoc",la:10.0185,lo:104
 const ISL=[[103.99,10.45],[104.03,10.40],[104.04,10.33],[104.03,10.25],[104.04,10.17],[104.045,10.08],[104.05,10.03],[104.03,9.995],[104.0,10.0],[103.99,10.04],[103.97,10.10],[103.955,10.17],[103.945,10.24],[103.90,10.30],[103.85,10.31],[103.835,10.36],[103.88,10.39],[103.93,10.37],[103.97,10.43]];
 const days=[
 {id:"d1",d:"12/3（四）",nav:"抵達",title:"Day 1 · 抵達中部",theme:"陽東夜市、金剛超市",route:["AP","AN","NM","RB","AN"],cap:"全天都在島的中部（陽東一帶）",rows:[
-["16:50–17:40","抵達{AP|富國島機場}","機場先換少量越南盾；入境、領行李",1],
+["16:50–17:40","抵達{AP|富國島機場}","入境、領行李；機場先換少量越南盾；測試 eSIM",1],
 ["17:40–18:40","Grab 前往 {AN|An Phu Hotel}","車程約 30 分鐘；Check-in、稍作休息"],
 ["18:40–19:00","前往{NM|陽東夜市}"],["19:00–20:00","吃晚餐"],
 ["20:00–22:00","{RB|Robinson} 換匯、逛{KK|金剛超市}"],["22:00 後","回{AN|飯店}休息"]]},
@@ -124,23 +124,23 @@ const days=[
 {id:"d3",d:"12/5（六）",nav:"大世界",title:"Day 3 · 富國大世界",theme:"貢多拉船、週六晚上煙火水舞",route:["AN","GW","AN"],cap:"下午往北部的大世界，晚上看完秀再回中部",rows:[
 ["09:00–10:00","飯店早餐"],["10:00–12:00","自由活動"],["12:00–13:00","午餐"],
 ["13:00–13:45","Grab 前往{GW|富國大世界}"],["13:45–16:00","{GW|富國大世界}拍照、逛街"],
-["16:00–17:00","{GD|貢多拉船}體驗",null,1],["17:00–18:30","逛逛、晚餐"],
-["18:30–21:00","自由活動","{SH|越南國粹秀}（20:15–21:00，需購票）"],
+["16:00–17:00","貢多拉船體驗",null,1],["17:00–18:30","逛逛、晚餐"],
+["18:30–21:00","自由活動","越南國粹秀（20:15–21:00，需購票）"],
 ["21:00–21:30","佔位","提前 30 分鐘到威尼斯運河／愛情湖周邊或鐘樓河畔"],
-["21:30–21:55","{WS|威尼斯燈光水舞秀}",null,1],["21:55 後","Grab 回{AN|飯店}"]]},
+["21:30–21:55","威尼斯燈光水舞秀",null,1],["21:55 後","Grab 回{AN|飯店}"]]},
 {id:"d4",d:"12/6（日）",nav:"南部",title:"Day 4 · 太陽世界水樂園",theme:"移居五星飯店、日落小鎮夜景",route:["AN","PR","CAB","HT","CAB","PR","SS","PR"],cap:"今天一路往南：中部 → 南部，纜車上島玩水",tip:"💡 入住前先買票；纜車 9:00 起可搭，11:30–13:30 纜車休息。Aquatopia 約 09:45–16:45 營業，請再確認。",rows:[
 ["07:00–08:00","飯店早餐、退房"],["08:00–09:15","Grab 前往 {PR|Premier Residences} 寄放行李"],
 ["09:15–09:30","Grab 前往{CAB|香島纜車站}"],["09:30–10:00","搭乘跨海纜車"],
 ["10:00–15:30","{HT|Aquatopia} 水樂園、午餐",null,1],["15:30–16:00","整理、準備搭纜車回程"],
 ["16:00–16:30","搭纜車返回本島"],["16:30–17:00","Grab 回 {PR|Premier Residences}"],["17:00–18:00","Check-in、休息"],
 ["待確認","搭飯店接駁前往{SS|日落小鎮}","官方每 30 分鐘一班，入住後向櫃檯確認班次與上車處。原文件時間標 21:30，疑為誤植"],
-["19:30–20:05","{SS|Symphony of the Sea}（海上交響樂）",null,1],
-["21:00–21:35","{SS|Kiss of the Sea}（海洋之吻）、煙火秀","時間待確認",1],["21:40 後","接駁車回飯店","時間待確認"]]},
+["19:30–20:05","Symphony of the Sea（海上交響樂）","表演秀",1],
+["21:00–21:35","Kiss of the Sea（海洋之吻）、煙火秀","表演秀（時間待確認）",1],["21:40 後","接駁車回飯店","時間待確認"]]},
 {id:"d5",d:"12/7（一）",nav:"放空",title:"Day 5 · 飯店度假日",theme:"飯店設施玩玩、休息",route:["PR"],cap:"不移動，整天待在南部飯店",rows:[
 ["全天","在 {PR|Premier Residences} 玩設施、好好休息","泳池、海灘、吃吃喝喝，隨心所欲",1]]},
 {id:"d6",d:"12/8（二）",nav:"回家",title:"Day 6 · 返家",theme:"清晨出發，航班 08:25 起飛",route:["PR","AP"],cap:"從南部飯店一路往北到機場",rows:[
 ["05:30","飯店退房"],["05:30–06:00","Grab 前往{AP|機場}"],["06:00–08:25","機場報到、托運、安檢"],["08:25","起飛 ✈️",null,1]]}];
-const lk=s=>s.replace(/\{(\w+)\|([^}]+)\}/g,(m,k,t)=>`<a href="${G(P[k].q)}" target="_blank" rel="noopener">${t}</a>`);
+const lk=s=>s.replace(/\{(\w+)\|([^}]+)\}/g,(m,k,t)=>`<a href="${GL(P[k])}" target="_blank" rel="noopener">${t}</a>`);
 function mapSvg(d){const W=340,H=250,ks=[...new Set(d.route)],pts=ks.map(k=>P[k]);
 const la=pts.map(p=>p.la),lo=pts.map(p=>p.lo);let cLa=(Math.min(...la)+Math.max(...la))/2,cLo=(Math.min(...lo)+Math.max(...lo))/2;
 const sLa=Math.max(Math.max(...la)-Math.min(...la),.04),sLo=Math.max(Math.max(...lo)-Math.min(...lo),.05);
@@ -151,13 +151,17 @@ const off=d.route.length>4?(i%2?5:-5):0,nx=-(y2-y1)/(L||1)*off,ny=(x2-x1)/(L||1)
 o+=`<line x1="${x1+nx}" y1="${y1+ny}" x2="${x2+nx}" y2="${y2+ny}" stroke="var(--h1)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>`;
 if(L>34)o+=`<path d="M-6,-5L5,0L-6,5Z" fill="var(--h1)" transform="translate(${(x1+x2)/2+nx},${(y1+y2)/2+ny}) rotate(${Math.atan2(y2-y1,x2-x1)*180/Math.PI})"/>`}
 ks.forEach((k,i)=>{const p=P[k],x=X(p.lo),y=Y(p.la),r=x>W*.58;
-o+=`<a href="${G(p.q)}" target="_blank"><circle cx="${x}" cy="${y}" r="11" fill="var(--pri)" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${i+1}</text><text x="${x+(r?-16:16)}" y="${y+(i%2?16:-8)}" text-anchor="${r?"end":"start"}" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--land)" stroke-width="3" paint-order="stroke">${p.s}</text></a>`});
+o+=`<a href="${GL(p)}" target="_blank"><circle cx="${x}" cy="${y}" r="11" fill="var(--pri)" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${i+1}</text><text x="${x+(r?-16:16)}" y="${y+(i%2?16:-8)}" text-anchor="${r?"end":"start"}" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--land)" stroke-width="3" paint-order="stroke">${p.s}</text></a>`});
 o+=`<text x="${W-14}" y="22" text-anchor="middle" font-size="11" fill="var(--mute)">北 ↑</text></svg>`;return o}
 function mapBox(d){const ks=[...new Set(d.route)],ro=d.route,dir=ro.length>1?`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent(P[ro[0]].q)}&destination=${encodeURIComponent(P[ro[ro.length-1]].q)}&waypoints=${encodeURIComponent(ro.slice(1,-1).map(k=>P[k].q).join("|"))}`:"";
-return `<div class="map">${mapSvg(d)}<ul class="leg">${ks.map((k,i)=>`<li><a href="${G(P[k].q)}" target="_blank" rel="noopener"><i>${i+1}</i>${P[k].n}</a></li>`).join("")}</ul></div>`}
+return `<div class="map">${mapSvg(d)}<ul class="leg">${ks.map((k,i)=>`<li><a href="${GL(P[k])}" target="_blank" rel="noopener"><i>${i+1}</i>${P[k].n}</a></li>`).join("")}</ul></div>`}
 const _bud=[["向－機票",8800,"來回 7,500＋托運 770＋處理費 400＋跨國手續費 130"],["涵－南部飯店",5177,"兩晚 5,100＋手續費 77"],["涵－中部旅館",1850,"三晚 1,822＋手續費 28"]];
 const V={};
 V.ov=`<h2>旅程總覽</h2><p class="theme">點日期進入每天的行程與地圖</p><div class="card">${days.map(x=>`<a class="dc" href="#${x.id}"><b>${x.d.split("（")[0]}</b><div>${x.title.split("· ")[1]}<br><span>${x.theme}</span></div></a>`).join("")}</div>
+<h2 style="margin-top:22px">班機資訊</h2><p class="theme">越捷航空 Vietjet｜Deluxe｜每人每段托運 20kg</p>
+<div class="card"><div class="fl">去程｜12/3（四）｜VJ845</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="total" style="font-size:26px">14:00</div><div class="sub">台北 TPE<br>第 1 航廈</div></div><div style="font-size:22px;color:var(--pri)">✈️</div><div style="text-align:right"><div class="total" style="font-size:26px">16:50</div><div class="sub">富國島 PQC</div></div></div>
+<div class="fl" style="margin-top:18px">回程｜12/8（二）｜VJ844</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="total" style="font-size:26px">08:25</div><div class="sub">富國島 PQC</div></div><div style="font-size:22px;color:var(--pri)">✈️</div><div style="text-align:right"><div class="total" style="font-size:26px">13:00</div><div class="sub">台北 TPE<br>第 1 航廈</div></div></div></div>
+<div class="card"><h3>座位（去程、回程相同）</h3><div class="row"><span>SU, SHIANG SHIUAN</span><b>27E</b></div><div class="row"><span>HSIEH, ZONGHAN</span><b>27B</b></div><div class="row"><span>YANG, YANHAN</span><b>27F</b></div><div class="row"><span>SHEN, PINYU</span><b>27A</b></div><div class="n">訂位代號 7R9C58</div><a href="/_blob/32f8e37f8a8c01bf8e57721d37d05504" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px">開啟完整訂位 PDF</a></div>
 <h2 style="margin-top:22px">住宿</h2><p class="theme">前平價、後奢華</p>
 <div class="card"><h3>An Phu Hotel</h3><p class="sub">12/3 – 12/6｜3 晚｜平價住宿，約 NT$608／人／晚</p><p style="margin-top:6px"><a href="${G(P.AN.q)}" target="_blank" rel="noopener">📍 Google 地圖</a>　<a href="https://www.booking.com/hotel/vn/an-phu-phu-quoc.zh-tw.html" target="_blank" rel="noopener">Booking</a></p></div>
 <div class="card"><h3>Premier Residences Emerald Bay</h3><p class="sub">12/6 – 12/8｜2 晚｜Accor 五星級</p><p class="sub">官方接駁車約每 30 分鐘一班到日落小鎮</p><p style="margin-top:6px"><a href="${G(P.PR.q)}" target="_blank" rel="noopener">📍 Google 地圖</a>　<a href="https://www.booking.com/hotel/vn/premier-residences-phu-quoc-emerald-bay.zh-tw.html" target="_blank" rel="noopener">Booking</a></p></div>
@@ -173,7 +177,7 @@ const L=[["✅","行前待辦",["旅用蓮蓬頭／濾芯","旅遊平安險＋�
 ["🧼","盥洗用品",["牙刷牙膏","牙線","洗面乳","沐浴乳、洗髮精","刮鬍刀、刮鬍泡","眉刀","除臭石","鯊魚夾"]],
 ["🧴","保養品",["精華液","乳液","水楊酸","防曬乳","痘痘藥"]],
 ["🧻","日用品",["水壺","雨傘","掏耳棒／棉花棒","口罩","面紙","酒精","防蚊液","環保餐具","筋膜槍","OK 繃"]],
-["💊","常備藥品",["暈車藥","止瀉藥","止吐藥","退燒藥","過敏藥","感冒藥","益生菌","口服電解質"]]];
+["💊","常備藥品",["暈車藥","止瀉藥","止吐藥","退燒藥","過敏藥","感冒藥","益生菌"]]];
 let sv={};try{sv=JSON.parse(localStorage.getItem("pq3")||"{}")}catch(e){}
 V.list=`<h2>清單</h2><p class="theme">勾選後會記在這支手機上</p>`+L.map((g,gi)=>`<div class="card"><div class="gh"><h3>${g[0]} ${g[1]}</h3><span class="cnt" data-g="${gi}"></span></div>${g[2].map((t,i)=>`<label class="ck"><input type="checkbox" data-k="${gi}-${i}" ${sv[gi+"-"+i]?"checked":""}><span>${t}</span></label>`).join("")}</div>`).join("")+`<button class="rs" id="rs">全部取消勾選</button>`;
 
