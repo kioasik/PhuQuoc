@@ -79,13 +79,25 @@ details.g summary::-webkit-details-marker{display:none}
 .it small{display:block;color:var(--mute);font-size:12px;line-height:1.4}
 .dl{border:0;background:none;color:var(--mute);font-size:12px;padding:4px 0;font-family:inherit;text-decoration:underline}
 .ok{color:var(--pri);font-weight:700}
+.hero{position:relative;overflow:hidden;padding-bottom:44px}
+.hs{position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff3cf 30%,rgba(255,240,190,0) 70%)}
+.hem{position:absolute;right:18px;top:34px;font-size:28px;letter-spacing:4px}
+.hw{position:absolute;left:0;right:0;bottom:0;width:100%;height:26px}
+.hero h1,.hero p{position:relative}
+.ban{position:relative;border-radius:22px;padding:18px 18px 26px;margin-bottom:16px;background:linear-gradient(150deg,var(--bc1),#fffaf3);overflow:hidden}
+.ban .big{font-size:42px;letter-spacing:6px;line-height:1.2;margin:2px 0}
+.ban .theme{color:#7a4a1c;margin-bottom:0}
+.ban .wv{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:14px}
+.tb{border:0;background:var(--chip);border-radius:50%;width:26px;height:26px;font-size:14px;margin-left:4px;vertical-align:middle;padding:0}
+.tipx{display:none;background:var(--chip);border-left:3px solid var(--h1);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px}
+.tipx.show{display:block}
 </style>
 </head>
 <body>
 <header class="hero">
-<h1>富國島 Gogo</h1>
+<div class="hs"></div><div class="hem">🌴🥥🌺</div><h1>富國島 Gogo</h1>
 <p>2026.12.03（四）– 12.08（二）｜6 天 5 夜</p>
-</header>
+<svg class="hw" viewBox="0 0 560 40" preserveAspectRatio="none"><path d="M0 20Q70 0 140 20T280 20T420 20T560 20V40H0Z" fill="rgba(255,255,255,.7)"/></svg></header>
 <nav id="nav"></nav>
 <main id="main"></main>
 
@@ -110,36 +122,37 @@ HT:{n:"Aquatopia 水樂園",s:"Aquatopia",q:"Aquatopia Water Park Phu Quoc",la:9
 SS:{n:"日落小鎮",s:"日落小鎮",q:"Sunset Town Phu Quoc",la:10.0185,lo:104.0165}};
 const ISL=[[103.99,10.45],[104.03,10.40],[104.04,10.33],[104.03,10.25],[104.04,10.17],[104.045,10.08],[104.05,10.03],[104.03,9.995],[104.0,10.0],[103.99,10.04],[103.97,10.10],[103.955,10.17],[103.945,10.24],[103.90,10.30],[103.85,10.31],[103.835,10.36],[103.88,10.39],[103.93,10.37],[103.97,10.43]];
 const days=[
-{id:"d1",d:"12/3（四）",nav:"抵達",title:"Day 1 · 抵達中部",theme:"陽東夜市、金剛超市",route:["AP","AN","NM","RB","AN"],cap:"全天都在島的中部（陽東一帶）",rows:[
+{id:"d1",ic:"✈️",emo:"✈️🌙🛍️",bc:"#f6b877",d:"12/3（四）",nav:"抵達",title:"Day 1 · 抵達中部",theme:"陽東夜市、金剛超市",route:["AP","AN","NM","RB","AN"],cap:"全天都在島的中部（陽東一帶）",rows:[
 ["16:50–17:40","抵達{AP|富國島機場}","入境、領行李；機場先換少量越南盾；測試 eSIM",1],
-["17:40–18:40","Grab 前往 {AN|An Phu Hotel}","車程約 30 分鐘；Check-in、稍作休息"],
+["17:40–18:40","Grab 前往 {AN|An Phu Hotel}","或搭 17,19 公車，車程約 30 分鐘；Check-in、稍作休息",0,"公車費用約 2 萬越南盾，可換 1 萬面額越南盾備用。"],
 ["18:40–19:00","前往{NM|陽東夜市}"],["19:00–20:00","吃晚餐"],
 ["20:00–22:00","{RB|Robinson} 換匯、逛{KK|金剛超市}"],["22:00 後","回{AN|飯店}休息"]]},
-{id:"d2",d:"12/4（五）",nav:"北部",title:"Day 2 · 北部珍珠樂園",theme:"珍珠樂園、Camia 日落晚餐",route:["AN","PL","CA","AN"],cap:"今天先往北部跑，傍晚再繞回中部",rows:[
-["08:00–08:40","飯店早餐"],["08:40–09:30","Grab 前往{PL|珍珠樂園}"],
-["09:30–16:00","玩！","海洋館美人魚表演可留意 14:00 或 15:30 場次",1],
+{id:"d2",ic:"🐧",emo:"🐧🧜‍♀️🌊",bc:"#f9c995",d:"12/4（五）",nav:"北部",title:"Day 2 · 北部珍珠樂園",theme:"珍珠樂園、Camia 日落晚餐",route:["AN","PL","CA","AN"],cap:"今天先往北部跑，傍晚再繞回中部",rows:[
+["08:00–08:40","飯店早餐"],["08:40–09:30","Grab 前往{PL|珍珠樂園}","或搭 17 公車到富國大世界，再轉乘 V 系列公車到珍珠樂園。",0,"公車費用約 2 萬越南盾，可換 1 萬面額越南盾備用。"],
+["09:30–16:00","玩！","海王宮殿 11:00 餵食秀、（水族館午餐）、13:00 企鵝吉祥物、14:00 或 15:30 美人魚秀；上午玩陸地設施、下午玩水設施",1],
 ["16:00–16:30","離開園區，Grab 前往 {CA|Camia}"],
 ["17:00–18:30","{CA|Camia} 日落餐廳晚餐","已付訂金 NT$1,460",1],
 ["18:30–19:10","Grab 回{AN|飯店}"],["19:10 後","回飯店休息、自由活動"]]},
-{id:"d3",d:"12/5（六）",nav:"大世界",title:"Day 3 · 富國大世界",theme:"貢多拉船、週六晚上煙火水舞",route:["AN","GW","AN"],cap:"下午往北部的大世界，晚上看完秀再回中部",rows:[
+{id:"d3",ic:"🎆",emo:"🛶🎆🏰",bc:"#f4b389",d:"12/5（六）",nav:"大世界",title:"Day 3 · 富國大世界",theme:"貢多拉船、週六晚上煙火水舞",route:["AN","GW","AN"],cap:"下午往北部的大世界，晚上看完秀再回中部",rows:[
 ["09:00–10:00","飯店早餐"],["10:00–12:00","自由活動"],["12:00–13:00","午餐"],
 ["13:00–13:45","Grab 前往{GW|富國大世界}"],["13:45–16:00","{GW|富國大世界}拍照、逛街"],
 ["16:00–17:00","貢多拉船體驗",null,1],["17:00–18:30","逛逛、晚餐"],
-["18:30–21:00","自由活動","越南國粹秀（20:15–21:00，需購票）"],
+["18:30–21:00","自由活動"],
 ["21:00–21:30","佔位","提前 30 分鐘到威尼斯運河／愛情湖周邊或鐘樓河畔"],
 ["21:30–21:55","威尼斯燈光水舞秀",null,1],["21:55 後","Grab 回{AN|飯店}"]]},
-{id:"d4",d:"12/6（日）",nav:"南部",title:"Day 4 · 太陽世界水樂園",theme:"移居五星飯店、日落小鎮夜景",route:["AN","PR","CAB","HT","CAB","PR","SS","PR"],cap:"今天一路往南：中部 → 南部，纜車上島玩水",tip:"💡 入住前先買票；纜車 9:00 起可搭，11:30–13:30 纜車休息。Aquatopia 約 09:45–16:45 營業，請再確認。",rows:[
-["07:00–08:00","飯店早餐、退房"],["08:00–09:15","Grab 前往 {PR|Premier Residences} 寄放行李"],
-["09:15–09:30","Grab 前往{CAB|香島纜車站}"],["09:30–10:00","搭乘跨海纜車"],
+{id:"d4",ic:"🎢",emo:"🚡🎢🌅",bc:"#f7c27f",d:"12/6（日）",nav:"南部",title:"Day 4 · 太陽世界水樂園",theme:"移居五星飯店、日落小鎮夜景",route:["AN","PR","CAB","HT","CAB","PR","SS","PR"],cap:"今天一路往南：中部 → 南部，纜車上島玩水",tip:"💡 入住前先買票；纜車 9:00 起可搭，11:30–13:30 纜車休息。Aquatopia 約 09:45–16:45 營業，請再確認。",rows:[
+["07:00–08:00","飯店早餐、退房"],["08:00–09:15","Grab 前往 {PR|Premier Residences} 寄放行李","確認飯店是否能協助代訂纜車及太陽自然公園票。"],
+["09:15–09:30","飯店接駁前往{CAB|香島纜車站}",null,0,"跨海纜車門票包含水上樂園、親吻橋……等，纜車票不要弄丟，回程也會需要。回程人很滿，建議早點離開。"],["09:30–10:00","搭乘跨海纜車"],
 ["10:00–15:30","{HT|Aquatopia} 水樂園、午餐",null,1],["15:30–16:00","整理、準備搭纜車回程"],
 ["16:00–16:30","搭纜車返回本島"],["16:30–17:00","Grab 回 {PR|Premier Residences}"],["17:00–18:00","Check-in、休息"],
-["待確認","搭飯店接駁前往{SS|日落小鎮}","官方每 30 分鐘一班，入住後向櫃檯確認班次與上車處。原文件時間標 21:30，疑為誤植"],
+["18:30–19:00","搭飯店接駁前往{SS|日落小鎮}","官方每 30 分鐘一班，入住後向櫃檯確認班次與上車處。"],
 ["19:30–20:05","Symphony of the Sea（海上交響樂）","表演秀",1],
-["21:00–21:35","Kiss of the Sea（海洋之吻）、煙火秀","表演秀（時間待確認）",1],["21:40 後","接駁車回飯店","時間待確認"]]},
-{id:"d5",d:"12/7（一）",nav:"放空",title:"Day 5 · 飯店度假日",theme:"飯店設施玩玩、休息",route:["PR"],cap:"不移動，整天待在南部飯店",rows:[
+["21:00–21:35","Kiss of the Sea（海洋之吻）、煙火秀","表演秀（飯店會提供門票，順便確認確切時間）",1],["21:40 後","接駁車回飯店","時間待確認"]]},
+{id:"d5",ic:"🏖️",emo:"🏖️🍹🌴",bc:"#f9d29a",d:"12/7（一）",nav:"放空",title:"Day 5 · 飯店度假日",theme:"飯店設施玩玩、休息",route:["PR"],cap:"不移動，整天待在南部飯店",rows:[
 ["全天","在 {PR|Premier Residences} 玩設施、好好休息","泳池、海灘、吃吃喝喝，隨心所欲",1]]},
-{id:"d6",d:"12/8（二）",nav:"回家",title:"Day 6 · 返家",theme:"清晨出發，航班 08:25 起飛",route:["PR","AP"],cap:"從南部飯店一路往北到機場",rows:[
-["05:30","飯店退房"],["05:30–06:00","Grab 前往{AP|機場}"],["06:00–08:25","機場報到、托運、安檢"],["08:25","起飛 ✈️",null,1]]}];
+{id:"d6",ic:"🧳",emo:"🧳✈️👋",bc:"#f3b890",d:"12/8（二）",nav:"回家",title:"Day 6 · 返家",theme:"清晨出發，航班 08:25 起飛",route:["PR","AP"],cap:"從南部飯店一路往北到機場",rows:[
+["05:30","飯店退房"],["05:30–06:00","Grab 前往{AP|機場}"],["06:00–08:25","機場報到、托運、安檢"],["08:25","起飛",null,1]]}];
+const ico=t=>{const m=[[/機場|起飛/,"✈️"],[/纜車/,"🚡"],[/Grab|接駁|公車|前往/,"🚕"],[/早餐|午餐|晚餐|吃|餐廳/,"🍽️"],[/夜市|超市|逛|Robinson/,"🛍️"],[/水樂園|水舞|泳/,"🌊"],[/Symphony|Kiss|秀/,"🎆"],[/貢多拉/,"🛶"],[/Check-in|休息|退房/,"🛏️"],[/拍照/,"📸"],[/玩/,"🎢"]].find(x=>x[0].test(t));return m?m[1]+" ":""};
 const lk=s=>s.replace(/\{(\w+)\|([^}]+)\}/g,(m,k,t)=>`<a href="${GL(P[k])}" target="_blank" rel="noopener">${t}</a>`);
 function mapSvg(d){const W=340,H=250,ks=[...new Set(d.route)],pts=ks.map(k=>P[k]);
 const la=pts.map(p=>p.la),lo=pts.map(p=>p.lo);let cLa=(Math.min(...la)+Math.max(...la))/2,cLo=(Math.min(...lo)+Math.max(...lo))/2;
@@ -157,16 +170,16 @@ function mapBox(d){const ks=[...new Set(d.route)],ro=d.route,dir=ro.length>1?`ht
 return `<div class="map">${mapSvg(d)}<ul class="leg">${ks.map((k,i)=>`<li><a href="${GL(P[k])}" target="_blank" rel="noopener"><i>${i+1}</i>${P[k].n}</a></li>`).join("")}</ul></div>`}
 const _bud=[["向－機票",8800,"來回 7,500＋托運 770＋處理費 400＋跨國手續費 130"],["涵－南部飯店",5177,"兩晚 5,100＋手續費 77"],["涵－中部旅館",1850,"三晚 1,822＋手續費 28"]];
 const V={};
-V.ov=`<h2>旅程總覽</h2><p class="theme">點日期進入每天的行程與地圖</p><div class="card">${days.map(x=>`<a class="dc" href="#${x.id}"><b>${x.d.split("（")[0]}</b><div>${x.title.split("· ")[1]}<br><span>${x.theme}</span></div></a>`).join("")}</div>
+V.ov=`<h2>旅程總覽</h2><p class="theme">點日期進入每天的行程與地圖</p><div class="card">${days.map(x=>`<a class="dc" href="#${x.id}"><span style="font-size:24px">${x.ic}</span><b>${x.d.split("（")[0]}</b><div>${x.title.split("· ")[1]}<br><span>${x.theme}</span></div></a>`).join("")}</div>
 <h2 style="margin-top:22px">班機資訊</h2><p class="theme">越捷航空 Vietjet｜Deluxe｜每人每段托運 20kg</p>
 <div class="card"><div class="fl">去程｜12/3（四）｜VJ845</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="total" style="font-size:26px">14:00</div><div class="sub">台北 TPE<br>第 1 航廈</div></div><div style="font-size:22px;color:var(--pri)">✈️</div><div style="text-align:right"><div class="total" style="font-size:26px">16:50</div><div class="sub">富國島 PQC</div></div></div>
 <div class="fl" style="margin-top:18px">回程｜12/8（二）｜VJ844</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="total" style="font-size:26px">08:25</div><div class="sub">富國島 PQC</div></div><div style="font-size:22px;color:var(--pri)">✈️</div><div style="text-align:right"><div class="total" style="font-size:26px">13:00</div><div class="sub">台北 TPE<br>第 1 航廈</div></div></div></div>
 <div class="card"><h3>座位（去程、回程相同）</h3><div class="row"><span>SU, SHIANG SHIUAN</span><b>27E</b></div><div class="row"><span>HSIEH, ZONGHAN</span><b>27B</b></div><div class="row"><span>YANG, YANHAN</span><b>27F</b></div><div class="row"><span>SHEN, PINYU</span><b>27A</b></div><div class="n">訂位代號 7R9C58</div><a href="https://drive.google.com/file/d/1MNiYVj0wKIZjV7ySZTWCIeixBcS5-GeQ/view?usp=sharing" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px">開啟完整訂位 PDF</a></div>
-<h2 style="margin-top:22px">住宿</h2><p class="theme">前平價、後奢華</p>
+<h2 style="margin-top:22px">入境資訊</h2><p class="theme">出發前先線上填寫</p><div class="card"><h3>🛂 電子入境卡</h3><p class="sub" style="margin-top:4px">越南入境前需線上填寫，每位旅客各填一份</p><a href="https://prearrival.immigration.gov.vn/" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px">前往填寫電子入境卡</a></div><h2 style="margin-top:22px">住宿</h2><p class="theme">前平價、後奢華</p>
 <div class="card"><h3>An Phu Hotel</h3><p class="sub">12/3 – 12/6｜3 晚｜平價住宿，約 NT$608／人／晚</p><p style="margin-top:6px"><a href="${G(P.AN.q)}" target="_blank" rel="noopener">📍 Google 地圖</a>　<a href="https://www.booking.com/hotel/vn/an-phu-phu-quoc.zh-tw.html" target="_blank" rel="noopener">Booking</a></p></div>
 <div class="card"><h3>Premier Residences Emerald Bay</h3><p class="sub">12/6 – 12/8｜2 晚｜Accor 五星級</p><p class="sub">官方接駁車約每 30 分鐘一班到日落小鎮</p><p style="margin-top:6px"><a href="${G(P.PR.q)}" target="_blank" rel="noopener">📍 Google 地圖</a>　<a href="https://www.booking.com/hotel/vn/premier-residences-phu-quoc-emerald-bay.zh-tw.html" target="_blank" rel="noopener">Booking</a></p></div>
 `;
-days.forEach(x=>V[x.id]=`<span class="date">${x.d}</span><h2>${x.title}</h2><p class="theme">${x.theme}</p>${mapBox(x)}${x.tip?`<div class="note">${x.tip}</div>`:""}<ul class="tl">${x.rows.map(r=>`<li class="${r[3]?"hl":""}"><div class="t">${r[0]}</div><div class="e">${lk(r[1])}</div>${r[2]?`<div class="n">${lk(r[2])}</div>`:""}</li>`).join("")}</ul>`);
+days.forEach(x=>V[x.id]=`<div class="ban" style="--bc1:${x.bc}"><span class="date">${x.d}</span><div class="big">${x.emo}</div><h2>${x.title}</h2><p class="theme">${x.theme}</p><svg class="wv" viewBox="0 0 400 18" preserveAspectRatio="none"><path d="M0 9Q50 0 100 9T200 9T300 9T400 9V18H0Z" fill="var(--bg)"/></svg></div>${mapBox(x)}${x.tip?`<div class="note">${x.tip}</div>`:""}<ul class="tl">${x.rows.map(r=>`<li class="${r[3]?"hl":""}"><div class="t">${r[0]}</div><div class="e">${ico(r[1])}${lk(r[1])}${r[4]?` <button class="tb" type="button" aria-label="提醒">💡</button>`:""}</div>${r[2]?`<div class="n">${lk(r[2])}</div>`:""}${r[4]?`<div class="tipx">💡 ${r[4]}</div>`:""}</li>`).join("")}</ul>`);
 const L=[["✅","行前待辦",["旅用蓮蓬頭／濾芯","旅遊平安險＋不便險","eSIM","線上填寫入境資料","下載 Grab"]],
 ["🪪","證件與錢財",["護照（效期足夠）","電子機票／登機證","訂房憑證、Camia 訂位確認","水樂園、纜車、表演票券","現金（台幣／少量越南盾）","美金","信用卡"]],
 ["🎒","包類",["隨身背包","行李袋","衣物收納袋","錢包"]],
@@ -204,7 +217,7 @@ document.querySelectorAll("nav a").forEach(a=>{const on=a.dataset.t==id;a.classL
 function cnt(){L.forEach((g,gi)=>{const n=g[2].filter((_,i)=>sv[gi+"-"+i]).length;document.querySelector(`[data-g="${gi}"]`).textContent=n+"/"+g[2].length})}
 document.getElementById("main").addEventListener("change",e=>{const k=e.target.dataset.k;if(k){sv[k]=e.target.checked;try{localStorage.setItem("pq3",JSON.stringify(sv))}catch(_){}cnt()}});
 document.getElementById("rs").onclick=()=>{sv={};try{localStorage.removeItem("pq3")}catch(_){}document.querySelectorAll("[data-k]").forEach(c=>c.checked=false);cnt()};
-addEventListener("hashchange",show);show();cnt();fxInit();
+document.addEventListener("click",e=>{const b=e.target.closest(".tb");if(b){const x=b.closest("li").querySelector(".tipx");if(x)x.classList.toggle("show")}});addEventListener("hashchange",show);show();cnt();fxInit();
 </script>
 </body>
 </html>
