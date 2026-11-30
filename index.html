@@ -81,7 +81,7 @@ details.g summary::-webkit-details-marker{display:none}
 .ok{color:var(--pri);font-weight:700}
 .hero{position:relative;overflow:hidden;padding-bottom:44px}
 .hs{position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff3cf 30%,rgba(255,240,190,0) 70%)}
-.hem{position:absolute;right:18px;top:34px;font-size:28px;letter-spacing:4px}
+.hem{position:absolute;right:14px;top:8px;font-size:20px;letter-spacing:4px}
 .hw{position:absolute;left:0;right:0;bottom:0;width:100%;height:26px}
 .hero h1,.hero p{position:relative}
 .ban{position:relative;border-radius:22px;padding:18px 18px 26px;margin-bottom:16px;background:linear-gradient(150deg,var(--bc1),#fffaf3);overflow:hidden}
@@ -91,42 +91,67 @@ details.g summary::-webkit-details-marker{display:none}
 .tb{border:0;background:var(--chip);border-radius:50%;width:26px;height:26px;font-size:14px;margin-left:4px;vertical-align:middle;padding:0}
 .tipx{display:none;background:var(--chip);border-left:3px solid var(--h1);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px}
 .tipx.show{display:block}
+.ht{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.hn{border:0;background:rgba(255,255,255,.8);color:var(--pri);font-weight:700;font-size:13px;border-radius:99px;padding:6px 12px;white-space:nowrap;font-family:inherit;box-shadow:0 1px 4px rgba(120,70,20,.2)}
+.nm{display:none;position:fixed;inset:0;background:rgba(60,35,10,.45);z-index:50;align-items:flex-end;justify-content:center}
+.nm.on{display:flex}
+.nsh{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom,0px));max-height:85%;overflow:auto}
+.nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.nh button{border:0;background:var(--chip);color:var(--mute);border-radius:50%;width:32px;height:32px;font-size:15px}
+.nl{list-style:none;padding:0;counter-reset:n}
+.nl li{counter-increment:n;position:relative;padding:11px 6px 11px 40px;border-bottom:1px dashed var(--line);font-size:15px}
+.nl li:last-child{border:0}
+.nl li::before{content:counter(n);position:absolute;left:4px;top:12px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;font:700 13px/24px sans-serif;text-align:center}
+.mp{position:relative}
+.mzb{position:absolute;left:10px;top:10px;border:0;background:rgba(255,255,255,.92);color:var(--pri);font-weight:700;font-size:13px;border-radius:99px;padding:5px 11px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-family:inherit}
+.mz{display:none;position:fixed;inset:0;background:var(--bg);z-index:60;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.mz.on{display:flex}
+.mzh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.mzh b{font-size:17px}
+.mzh button{border:0;background:var(--chip);color:var(--mute);border-radius:50%;width:34px;height:34px;font-size:16px}
+#mzs{flex:1;min-height:0;touch-action:none;overflow:hidden;background:var(--water)}
+#mzs svg{width:100%;height:100%;display:block}
+.mzc{display:flex;gap:10px;justify-content:center;padding:10px 16px 4px}
+.mzc button{flex:1;border:0;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;font-weight:700;font-size:18px;padding:10px;border-radius:12px;font-family:inherit}
+.mzn{text-align:center;font-size:12px;color:var(--mute);padding:4px 0 calc(10px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
 <header class="hero">
-<div class="hs"></div><div class="hem">🌴🥥🌺</div><h1>富國島 Gogo</h1>
+<div class="hs"></div><div class="hem">🌴🥥🌺</div><div class="ht"><h1>富國島 Gogo</h1><button id="nb" class="hn" type="button">📒 旅遊筆記</button></div>
 <p>2026.12.03（四）– 12.08（二）｜6 天 5 夜</p>
 <svg class="hw" viewBox="0 0 560 40" preserveAspectRatio="none"><path d="M0 20Q70 0 140 20T280 20T420 20T560 20V40H0Z" fill="rgba(255,255,255,.7)"/></svg></header>
 <nav id="nav"></nav>
 <main id="main"></main>
+<div class="mz" id="mz"><div class="mzh"><b id="mzt"></b><button id="mzx" type="button" aria-label="關閉">✕</button></div><div id="mzs"></div><div class="mzc"><button type="button" data-mzz="-">－</button><button type="button" data-mzz="+">＋</button><button type="button" data-mzz="r">重設</button></div><div class="mzn">兩指縮放、單指拖曳；點編號可開 Google 地圖</div></div>
+<div class="nm" id="nm"><div class="nsh"><div class="nh"><h2>📒 旅遊筆記</h2><button id="nx" type="button" aria-label="關閉">✕</button></div><ol class="nl"><li>先準備美金到當地換匯，匯率較佳。</li><li>到機場時盡量不要上廁所趕快排隊出關，因為出關速度很慢。</li><li>確認移民官在護照上寫的出入境日期是否正確。</li><li>不要吃冰、喝有冰塊的水或飲料加冰塊。</li><li>不吃路邊攤的海鮮、水果買帶皮的（未切好）。</li><li>一定要買礦泉水（喝水、刷牙漱口用）。</li><li>盡量用 Apple Pay，去按摩時信用卡跟錢包帶在身上，避免給店家保管後遺失錢財。</li></ol></div></div>
 
 <script>
 const GL=p=>p.u||G(p.q);const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 // 位置座標為示意（地圖僅示意方向與相對位置）
 const P={
-AP:{n:"富國島機場",s:"機場",q:"Phu Quoc International Airport",la:10.170,lo:103.993},
-AN:{n:"An Phu Hotel",s:"An Phu 飯店",q:"An Phu Hotel Phu Quoc",la:10.2185,lo:103.968},
-NM:{u:"https://maps.app.goo.gl/4JrNhhktpigiHUbX8",n:"陽東夜市",s:"陽東夜市",q:"Duong Dong Night Market Phu Quoc",la:10.2150,lo:103.9610},
-RB:{u:"https://maps.app.goo.gl/YFef83BVVVrkhf5v6",n:"Robinson 換匯",s:"Robinson",q:"Robinson Phu Quoc Duong Dong",la:10.2120,lo:103.9650},
-KK:{u:"https://maps.app.goo.gl/BjHTrpJyipVPotmJ9",n:"金剛超市",s:"金剛超市",q:"King Kong Mart Phu Quoc",la:10.2105,lo:103.9625},
-PL:{u:"https://maps.app.goo.gl/Bug9LqG2KiFy4j338",n:"珍珠樂園",s:"珍珠樂園",q:"Vinpearl Land Phu Quoc",la:10.3345,lo:103.8540},
-CA:{u:"https://maps.app.goo.gl/qtRjXB6EKx5ugxRh7",n:"Camia 餐廳",s:"Camia",q:"Camia Restaurant Phu Quoc",la:10.3700,lo:103.9300},
-GW:{u:"https://maps.app.goo.gl/dgkj7e2qgmbrHhAw8",n:"富國大世界",s:"富國大世界",q:"Grand World Phu Quoc",la:10.3420,lo:103.8570},
+AP:{n:"富國島機場",s:"機場",q:"Phu Quoc International Airport",la:10.1698,lo:103.9931},
+AN:{n:"An Phu Hotel",s:"An Phu 飯店",q:"An Phu Hotel Phu Quoc",la:10.21636,lo:103.97333},
+NM:{u:"https://maps.app.goo.gl/4JrNhhktpigiHUbX8",n:"陽東夜市",s:"陽東夜市",q:"Duong Dong Night Market Phu Quoc",la:10.2159752,lo:103.9603565},
+RB:{u:"https://maps.app.goo.gl/YFef83BVVVrkhf5v6",n:"Robinson 換匯",s:"Robinson",q:"Robinson Phu Quoc Duong Dong",la:10.2177563,lo:103.9603613},
+KK:{u:"https://maps.app.goo.gl/BjHTrpJyipVPotmJ9",n:"金剛超市",s:"金剛超市",q:"King Kong Mart Phu Quoc",la:10.2171209,lo:103.9604805},
+PL:{u:"https://maps.app.goo.gl/Bug9LqG2KiFy4j338",n:"珍珠樂園",s:"珍珠樂園",q:"Vinpearl Land Phu Quoc",la:10.3407345,lo:103.8540474},
+CA:{u:"https://maps.app.goo.gl/qtRjXB6EKx5ugxRh7",n:"Camia 餐廳",s:"Camia",q:"Camia Restaurant Phu Quoc",la:10.2640164,lo:103.9298507},
+GW:{u:"https://maps.app.goo.gl/dgkj7e2qgmbrHhAw8",n:"富國大世界",s:"富國大世界",q:"Grand World Phu Quoc",la:10.3283158,lo:103.8627633},
 GD:{n:"貢多拉船",q:"Venice Grand Canal Grand World Phu Quoc"},
 SH:{n:"越南國粹秀",q:"Quintessence of Vietnam Show Grand World Phu Quoc"},
 WS:{n:"威尼斯水舞秀",q:"Venice Grand Canal Grand World Phu Quoc"},
-PR:{n:"Premier Residences",s:"Premier 飯店",q:"Premier Residences Phu Quoc Emerald Bay",la:10.0350,lo:104.0276},
-CAB:{n:"香島纜車站",s:"纜車站",q:"Hon Thom Cable Car An Thoi Station",la:10.0235,lo:104.0190},
-HT:{n:"Aquatopia 水樂園",s:"Aquatopia",q:"Aquatopia Water Park Phu Quoc",la:9.9850,lo:103.9880},
-SS:{n:"日落小鎮",s:"日落小鎮",q:"Sunset Town Phu Quoc",la:10.0185,lo:104.0165}};
+PR:{n:"Premier Residences",s:"Premier 飯店",q:"Premier Residences Phu Quoc Emerald Bay",la:10.035024,lo:104.027621},
+CAB:{n:"香島纜車站",s:"纜車站",q:"Hon Thom Cable Car An Thoi Station",la:10.0185,lo:104.017},
+HT:{n:"Aquatopia 水樂園",s:"Aquatopia",q:"Aquatopia Water Park Phu Quoc",la:9.96,lo:104.0},
+SS:{n:"日落小鎮",s:"日落小鎮",q:"Sunset Town Phu Quoc",la:10.0175,lo:104.0185}};
 const ISL=[[103.99,10.45],[104.03,10.40],[104.04,10.33],[104.03,10.25],[104.04,10.17],[104.045,10.08],[104.05,10.03],[104.03,9.995],[104.0,10.0],[103.99,10.04],[103.97,10.10],[103.955,10.17],[103.945,10.24],[103.90,10.30],[103.85,10.31],[103.835,10.36],[103.88,10.39],[103.93,10.37],[103.97,10.43]];
 const days=[
-{id:"d1",ic:"✈️",emo:"✈️🌙🛍️",bc:"#f6b877",d:"12/3（四）",nav:"抵達",title:"Day 1 · 抵達中部",theme:"陽東夜市、金剛超市",route:["AP","AN","NM","RB","AN"],cap:"全天都在島的中部（陽東一帶）",rows:[
+{id:"d1",ic:"✈️",emo:"✈️🌙🛍️",bc:"#f6b877",d:"12/3（四）",nav:"抵達",title:"Day 1 · 抵達中部",theme:"陽東夜市、金剛超市",route:["AP","AN","RB","NM","AN"],cap:"全天都在島的中部（陽東一帶）",rows:[
 ["16:50–17:40","抵達{AP|富國島機場}","入境、領行李；機場先換少量越南盾；測試 eSIM",1],
 ["17:40–18:40","Grab 前往 {AN|An Phu Hotel}","或搭 17,19 公車，車程約 30 分鐘；Check-in、稍作休息",0,"公車費用約 2 萬越南盾，可換 1 萬面額越南盾備用。"],
-["18:40–19:00","前往{NM|陽東夜市}"],["19:00–20:00","吃晚餐"],
-["20:00–22:00","{RB|Robinson} 換匯、逛{KK|金剛超市}"],["22:00 後","回{AN|飯店}休息"]]},
+["18:40–19:00","Grab 前往 {RB|Robinson}"],["19:00–20:00","{RB|Robinson} 換匯、逛{KK|金剛超市}"],
+["20:00–22:00","{NM|陽東夜市}、晚餐"],["22:00 後","回{AN|飯店}休息"]]},
 {id:"d2",ic:"🐧",emo:"🐧🧜‍♀️🌊",bc:"#f9c995",d:"12/4（五）",nav:"北部",title:"Day 2 · 北部珍珠樂園",theme:"珍珠樂園、Camia 日落晚餐",route:["AN","PL","CA","AN"],cap:"今天先往北部跑，傍晚再繞回中部",rows:[
 ["08:00–08:40","飯店早餐"],["08:40–09:30","Grab 前往{PL|珍珠樂園}","或搭 17 公車到富國大世界，再轉乘 V 系列公車到珍珠樂園。",0,"公車費用約 2 萬越南盾，可換 1 萬面額越南盾備用。"],
 ["09:30–16:00","玩！","海王宮殿 11:00 餵食秀、（水族館午餐）、13:00 企鵝吉祥物、14:00 或 15:30 美人魚秀；上午玩陸地設施、下午玩水設施",1],
@@ -154,10 +179,10 @@ const days=[
 ["05:30","飯店退房"],["05:30–06:00","Grab 前往{AP|機場}"],["06:00–08:25","機場報到、托運、安檢"],["08:25","起飛",null,1]]}];
 const ico=t=>{const m=[[/機場|起飛/,"✈️"],[/纜車/,"🚡"],[/Grab|接駁|公車|前往/,"🚕"],[/早餐|午餐|晚餐|吃|餐廳/,"🍽️"],[/夜市|超市|逛|Robinson/,"🛍️"],[/水樂園|水舞|泳/,"🌊"],[/Symphony|Kiss|秀/,"🎆"],[/貢多拉/,"🛶"],[/Check-in|休息|退房/,"🛏️"],[/拍照/,"📸"],[/玩/,"🎢"]].find(x=>x[0].test(t));return m?m[1]+" ":""};
 const lk=s=>s.replace(/\{(\w+)\|([^}]+)\}/g,(m,k,t)=>`<a href="${GL(P[k])}" target="_blank" rel="noopener">${t}</a>`);
-function mapSvg(d){const W=340,H=250,ks=[...new Set(d.route)],pts=ks.map(k=>P[k]);
+function mapSvg(d,o2){o2=o2||{};const W=o2.W||340,H=o2.H||250,z=o2.z||1,px=o2.px||0,py=o2.py||0,ks=[...new Set(d.route)],pts=ks.map(k=>P[k]);
 const la=pts.map(p=>p.la),lo=pts.map(p=>p.lo);let cLa=(Math.min(...la)+Math.max(...la))/2,cLo=(Math.min(...lo)+Math.max(...lo))/2;
 const sLa=Math.max(Math.max(...la)-Math.min(...la),.04),sLo=Math.max(Math.max(...lo)-Math.min(...lo),.05);
-const s=Math.min((W-110)/sLo,(H-70)/sLa),X=o=>W/2+(o-cLo)*s,Y=a=>H/2-(a-cLa)*s;
+const s=Math.min((W-110)/sLo,(H-70)/sLa),X=o=>W/2+(o-cLo)*s*z+px,Y=a=>H/2-(a-cLa)*s*z+py;
 let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d.cap}"><rect width="${W}" height="${H}" fill="var(--water)"/><polygon points="${ISL.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="var(--land)" stroke="var(--line)" stroke-width="2"/>`;
 for(let i=0;i<d.route.length-1;i++){const a=P[d.route[i]],b=P[d.route[i+1]];if(a==b)continue;const x1=X(a.lo),y1=Y(a.la),x2=X(b.lo),y2=Y(b.la),L=Math.hypot(x2-x1,y2-y1);
 const off=d.route.length>4?(i%2?5:-5):0,nx=-(y2-y1)/(L||1)*off,ny=(x2-x1)/(L||1)*off;
@@ -167,7 +192,7 @@ ks.forEach((k,i)=>{const p=P[k],x=X(p.lo),y=Y(p.la),r=x>W*.58;
 o+=`<a href="${GL(p)}" target="_blank"><circle cx="${x}" cy="${y}" r="11" fill="var(--pri)" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${i+1}</text><text x="${x+(r?-16:16)}" y="${y+(i%2?16:-8)}" text-anchor="${r?"end":"start"}" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--land)" stroke-width="3" paint-order="stroke">${p.s}</text></a>`});
 o+=`<text x="${W-14}" y="22" text-anchor="middle" font-size="11" fill="var(--mute)">北 ↑</text></svg>`;return o}
 function mapBox(d){const ks=[...new Set(d.route)],ro=d.route,dir=ro.length>1?`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${encodeURIComponent(P[ro[0]].q)}&destination=${encodeURIComponent(P[ro[ro.length-1]].q)}&waypoints=${encodeURIComponent(ro.slice(1,-1).map(k=>P[k].q).join("|"))}`:"";
-return `<div class="map">${mapSvg(d)}<ul class="leg">${ks.map((k,i)=>`<li><a href="${GL(P[k])}" target="_blank" rel="noopener"><i>${i+1}</i>${P[k].n}</a></li>`).join("")}</ul></div>`}
+return `<div class="map"><div class="mp">${mapSvg(d)}<button class="mzb" type="button" data-mz="${d.id}">🔍 放大</button></div><ul class="leg">${ks.map((k,i)=>`<li><a href="${GL(P[k])}" target="_blank" rel="noopener"><i>${i+1}</i>${P[k].n}</a></li>`).join("")}</ul></div>`}
 const _bud=[["向－機票",8800,"來回 7,500＋托運 770＋處理費 400＋跨國手續費 130"],["涵－南部飯店",5177,"兩晚 5,100＋手續費 77"],["涵－中部旅館",1850,"三晚 1,822＋手續費 28"]];
 const V={};
 V.ov=`<h2>旅程總覽</h2><p class="theme">點日期進入每天的行程與地圖</p><div class="card">${days.map(x=>`<a class="dc" href="#${x.id}"><span style="font-size:24px">${x.ic}</span><b>${x.d.split("（")[0]}</b><div>${x.title.split("· ")[1]}<br><span>${x.theme}</span></div></a>`).join("")}</div>
@@ -217,7 +242,22 @@ document.querySelectorAll("nav a").forEach(a=>{const on=a.dataset.t==id;a.classL
 function cnt(){L.forEach((g,gi)=>{const n=g[2].filter((_,i)=>sv[gi+"-"+i]).length;document.querySelector(`[data-g="${gi}"]`).textContent=n+"/"+g[2].length})}
 document.getElementById("main").addEventListener("change",e=>{const k=e.target.dataset.k;if(k){sv[k]=e.target.checked;try{localStorage.setItem("pq3",JSON.stringify(sv))}catch(_){}cnt()}});
 document.getElementById("rs").onclick=()=>{sv={};try{localStorage.removeItem("pq3")}catch(_){}document.querySelectorAll("[data-k]").forEach(c=>c.checked=false);cnt()};
-document.addEventListener("click",e=>{const b=e.target.closest(".tb");if(b){const x=b.closest("li").querySelector(".tipx");if(x)x.classList.toggle("show")}});addEventListener("hashchange",show);show();cnt();fxInit();
+document.addEventListener("click",e=>{const b=e.target.closest(".tb");if(b){const x=b.closest("li").querySelector(".tipx");if(x)x.classList.toggle("show")}});document.addEventListener("click",e=>{const m=document.getElementById("nm");if(e.target.closest("#nb"))m.classList.add("on");else if(e.target.id=="nm"||e.target.closest("#nx"))m.classList.remove("on")});let MZ=null;
+function mzDraw(){document.getElementById("mzs").innerHTML=mapSvg(MZ.d,{W:MZ.W,H:MZ.H,z:MZ.z,px:MZ.px,py:MZ.py})}
+function mzZ(f){const n=Math.min(12,Math.max(1,MZ.z*f)),k=n/MZ.z;MZ.px*=k;MZ.py*=k;MZ.z=n;mzDraw()}
+function mzOpen(id){const d=days.find(x=>x.id==id),c=document.getElementById("mzs");document.getElementById("mz").classList.add("on");const w=c.clientWidth||360,h=c.clientHeight||520;MZ={d,W:360,H:Math.round(360*h/w),z:1,px:0,py:0,mv:0,pts:{}};document.getElementById("mzt").textContent=d.title;mzDraw()}
+(function(){const c=document.getElementById("mzs");
+c.addEventListener("pointerdown",e=>{if(!MZ)return;if(!Object.keys(MZ.pts).length)MZ.mv=0;MZ.pts[e.pointerId]={x:e.clientX,y:e.clientY}});
+c.addEventListener("pointermove",e=>{if(!MZ||!MZ.pts[e.pointerId])return;const pr=MZ.pts[e.pointerId],ids=Object.keys(MZ.pts),k=MZ.W/(c.clientWidth||360);MZ.mv+=Math.hypot(e.clientX-pr.x,e.clientY-pr.y);
+if(ids.length==2){const o=MZ.pts[ids.find(i=>i!=String(e.pointerId))],d0=Math.hypot(pr.x-o.x,pr.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);MZ.pts[e.pointerId]={x:e.clientX,y:e.clientY};if(d0>0)mzZ(d1/d0)}
+else{MZ.px+=(e.clientX-pr.x)*k;MZ.py+=(e.clientY-pr.y)*k;MZ.pts[e.pointerId]={x:e.clientX,y:e.clientY};mzDraw()}});
+const up=e=>{if(MZ)delete MZ.pts[e.pointerId]};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+c.addEventListener("click",e=>{if(MZ&&MZ.mv>6){e.preventDefault();e.stopPropagation()}},true)})();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mz]");if(b){mzOpen(b.dataset.mz);return}
+const sv=e.target.closest(".mp svg");if(sv&&!e.target.closest("a")){mzOpen(sv.closest(".v").id.slice(2));return}
+if(e.target.closest("#mzx")){document.getElementById("mz").classList.remove("on");MZ=null;return}
+const z=e.target.closest("[data-mzz]");if(z&&MZ){const v=z.dataset.mzz;if(v=="+")mzZ(1.6);else if(v=="-")mzZ(1/1.6);else{MZ.z=1;MZ.px=0;MZ.py=0;mzDraw()}}});
+addEventListener("hashchange",show);show();cnt();fxInit();
 </script>
 </body>
 </html>
