@@ -129,7 +129,7 @@ details.g summary::-webkit-details-marker{display:none}
 <script>
 const GL=p=>p.u||G(p.q);const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 // 位置座標為示意（地圖僅示意方向與相對位置）
-const P={
+const P={MS:{u:"https://maps.app.goo.gl/iDZYdni9oFJnQJ7m6?g_st=il"},LC:{u:"https://maps.app.goo.gl/BpPc6abGNPN4HCtS8?g_st=il"},GE:{u:"https://maps.app.goo.gl/pxfWM7N8sBn4u139A?g_st=ic"},BB:{u:"https://www.google.com/maps/place/OCSEN+Beach+Bar+%26+Club/@10.2027321,103.9568521,15.17z/data=!4m6!3m5!1s0x31a78dd4db90a7d5:0x17610ac5dab6aa43!8m2!3d10.1935371!4d103.9642256!16s%2Fg%2F11ffs72jzt?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"},CF:{u:"https://maps.app.goo.gl/ML5N4DKvQuaHQy2X9"},
 AP:{n:"富國島機場",s:"機場",q:"Phu Quoc International Airport",la:10.1698,lo:103.9931},
 AN:{n:"An Phu Hotel",s:"An Phu 飯店",q:"An Phu Hotel Phu Quoc",la:10.21636,lo:103.97333},
 NM:{u:"https://maps.app.goo.gl/4JrNhhktpigiHUbX8",n:"陽東夜市",s:"陽東夜市",q:"Duong Dong Night Market Phu Quoc",la:10.2159752,lo:103.9603565},
@@ -157,10 +157,10 @@ const days=[
 ["09:30–16:00","玩！","海王宮殿 11:00 餵食秀、（水族館午餐）、13:00 企鵝吉祥物、14:00 或 15:30 美人魚秀；上午玩陸地設施、下午玩水設施",1],
 ["16:00–16:30","離開園區，Grab 前往 {CA|Camia}"],
 ["17:00–18:30","{CA|Camia} 日落餐廳晚餐","已付訂金 NT$1,460",1],
-["18:30–19:10","Grab 回{AN|飯店}"],["19:10 後","回飯店休息、自由活動"]]},
+["18:30–19:10","Grab 回{AN|飯店}"],["19:10 後","回飯店休息、自由活動","{GE|Gelato冰淇淋}、{BB|海灘酒吧}"]]},
 {id:"d3",ic:"🎆",emo:"🛶🎆🏰",bc:"#f4b389",d:"12/5（六）",nav:"大世界",title:"Day 3 · 富國大世界",theme:"貢多拉船、週六晚上煙火水舞",route:["AN","GW","AN"],cap:"下午往北部的大世界，晚上看完秀再回中部",rows:[
-["09:00–10:00","飯店早餐"],["10:00–12:00","自由活動"],["12:00–13:00","午餐"],
-["13:00–13:45","Grab 前往{GW|富國大世界}"],["13:45–16:00","{GW|富國大世界}拍照、逛街"],
+["09:00–10:00","飯店早餐"],["10:00–12:00","自由活動","金剛超市採買伴手禮、{MS|腳底按摩與美甲}、{LC|LOCA禮品店}"],["12:00–13:00","午餐"],
+["13:00–13:45","Grab 前往{GW|富國大世界}"],["13:45–16:00","{GW|富國大世界}拍照、逛街","{CF|咖啡廳}（記得點 less sugar）"],
 ["16:00–17:00","貢多拉船體驗",null,1],["17:00–18:30","逛逛、晚餐"],
 ["18:30–21:00","自由活動"],
 ["21:00–21:30","佔位","提前 30 分鐘到威尼斯運河／愛情湖周邊或鐘樓河畔"],
@@ -203,7 +203,7 @@ V.ov=`<h2>旅程總覽</h2><p class="theme">點日期進入每天的行程與地
 <h2 style="margin-top:22px">入境資訊</h2><p class="theme">出發前先線上填寫</p><div class="card"><h3>🛂 電子入境卡</h3><p class="sub" style="margin-top:4px">越南入境前需線上填寫，每位旅客各填一份</p><a href="https://prearrival.immigration.gov.vn/" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px">前往填寫電子入境卡</a></div><h2 style="margin-top:22px">住宿</h2><p class="theme">前平價、後奢華</p>
 <div class="card"><h3>An Phu Hotel</h3><p class="sub">12/3 – 12/6｜3 晚｜平價住宿，約 NT$608／人／晚</p><p style="margin-top:6px"><a href="${G(P.AN.q)}" target="_blank" rel="noopener">📍 Google 地圖</a>　<a href="https://www.booking.com/hotel/vn/an-phu-phu-quoc.zh-tw.html" target="_blank" rel="noopener">Booking</a></p></div>
 <div class="card"><h3>Premier Residences Emerald Bay</h3><p class="sub">12/6 – 12/8｜2 晚｜Accor 五星級</p><p class="sub">官方接駁車約每 30 分鐘一班到日落小鎮</p><p style="margin-top:6px"><a href="${G(P.PR.q)}" target="_blank" rel="noopener">📍 Google 地圖</a>　<a href="https://www.booking.com/hotel/vn/premier-residences-phu-quoc-emerald-bay.zh-tw.html" target="_blank" rel="noopener">Booking</a></p></div>
-`;
+<a href="https://drive.google.com/drive/folders/1k_DReOa-6CPaYbqXMOrCpHGrdEpl6bn7?usp=sharing" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:4px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;text-decoration:none;font-weight:700;padding:12px;border-radius:12px">🏨 住宿憑證</a>`;
 days.forEach(x=>V[x.id]=`<div class="ban" style="--bc1:${x.bc}"><span class="date">${x.d}</span><div class="big">${x.emo}</div><h2>${x.title}</h2><p class="theme">${x.theme}</p><svg class="wv" viewBox="0 0 400 18" preserveAspectRatio="none"><path d="M0 9Q50 0 100 9T200 9T300 9T400 9V18H0Z" fill="var(--bg)"/></svg></div>${mapBox(x)}${x.tip?`<div class="note">${x.tip}</div>`:""}<ul class="tl">${x.rows.map(r=>`<li class="${r[3]?"hl":""}"><div class="t">${r[0]}</div><div class="e">${lk(r[1])}${r[4]?` <button class="tb" type="button" aria-label="提醒">💡</button>`:""}</div>${r[2]?`<div class="n">${lk(r[2])}</div>`:""}${r[4]?`<div class="tipx">💡 ${r[4]}</div>`:""}</li>`).join("")}</ul>`);
 const L=[["✅","行前待辦",["旅用蓮蓬頭／濾芯","旅遊平安險＋不便險","eSIM","線上填寫入境資料","下載 Grab","Apple Pay、bill bear"]],
 ["🪪","證件與錢財",["護照（效期足夠）","電子機票／登機證","訂房憑證、Camia 訂位確認","水樂園、纜車、表演票券","現金（台幣／少量越南盾）","美金 $400","信用卡"]],
